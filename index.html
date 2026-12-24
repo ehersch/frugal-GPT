@@ -416,8 +416,14 @@
 
     footer a { color: var(--muted); text-decoration: underline; }
   </style>
+  <link rel="stylesheet" href="terminal-post.css">
 </head>
 <body>
+  <header class="t-top">
+    <a href="https://ehersch.github.io/">ethan(1)</a>
+    <a href="https://ehersch.github.io/year-archive/">blogs</a>
+  </header>
+
 
   <main>
     <div class="post-meta">DEEP LEARNING &nbsp;·&nbsp; EFFICIENCY</div>
@@ -540,7 +546,7 @@
       </ul>
 
       <figure>
-        <img src="fig/lora_curves_train_dev_loss.png" alt="LoRA train and dev loss across ranks and learning rates" loading="lazy" />
+        <img class="t-dark" src="fig/lora_curves_train_dev_loss.png" alt="LoRA train and dev loss across ranks and learning rates" loading="lazy" />
         <figcaption>LoRA tolerates larger learning rates and avoids the strongest overfitting seen in full fine-tuning.</figcaption>
       </figure>
 
@@ -554,11 +560,11 @@
 
       <div class="figure-pair">
         <figure>
-          <img src="fig/precision_qual%20(1).png" alt="Sonnet generation performance versus model size under quantization" loading="lazy" />
+          <img class="t-dark" src="fig/precision_qual%20(1).png" alt="Sonnet generation performance versus model size under quantization" loading="lazy" />
           <figcaption>Quantization gives the memory win, but low-bit behavior depends on whether the model is only quantized for inference or adapted under quantization.</figcaption>
         </figure>
         <figure>
-          <img src="fig/zero_shot%20(1).png" alt="Zero-shot paraphrase degradation after quantization-aware fine-tuning" loading="lazy" />
+          <img class="t-dark" src="fig/zero_shot%20(1).png" alt="Zero-shot paraphrase degradation after quantization-aware fine-tuning" loading="lazy" />
           <figcaption>The sonnet score hides the broader degradation: zero-shot paraphrase accuracy drops after INT8 QAFT.</figcaption>
         </figure>
       </div>
@@ -580,7 +586,7 @@
       </p>
 
       <figure>
-        <img src="fig/data_qual%20(2).png" alt="Synthetic sonnet data quality versus scale for Gemini 2.5 models" loading="lazy" />
+        <img class="t-dark" src="fig/data_qual%20(2).png" alt="Synthetic sonnet data quality versus scale for Gemini 2.5 models" loading="lazy" />
         <figcaption>Flash is the best cost-performance point for GPT-2 in this setup; Pro improves structure but appears harder for the small student to distill.</figcaption>
       </figure>
 

@@ -1,0 +1,121 @@
+/* Dark man-page theme for standalone blog posts. Load it after a post's own
+   styles. Copied into each blog repo; the original is
+   ehersch.github.io/assets/css/terminal-post.css */
+:root, html[data-theme="dark"] {
+  --bg: #0c0e0d;
+  --fg: #c6cbc7;
+  --text: var(--fg);
+  --bright: #f0f3f0;
+  --muted: #858d87;
+  --line: #2a2f2c;
+  --border: var(--line);
+  --soft: #151917;
+  --code-bg: var(--soft);
+  --link: #3fa556;
+  --accent: var(--link);
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --font-serif: var(--mono);
+  --font-sans: var(--mono);
+  --font-mono: var(--mono);
+  --measure: 84ch;
+  --indent: 4ch;
+  color-scheme: dark;
+}
+
+html { font-size: 15px; background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 var(--mono); }
+::selection { background: var(--link); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+a, .prose a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
+  text-underline-offset: 0.25em;
+}
+a:hover, .prose a:hover { background: var(--link); color: var(--bg); text-decoration: none; }
+
+/* Top bar */
+.t-top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2ch;
+  max-width: calc(880px + 3rem); margin: 0 auto; padding: 2rem 1.5rem 0;
+}
+.t-top a { color: var(--muted); text-decoration: none; }
+.t-top a:first-child { color: var(--bright); }
+.t-top a:hover { color: var(--bg); }
+
+/* Headings */
+h1, h1.post-title {
+  margin: 0 0 1rem; font: 700 1.6rem/1.35 var(--mono); letter-spacing: 0; color: var(--bright);
+}
+h2, .prose h2, .references h2 {
+  margin: 3rem 0 0.75rem; font: 700 1rem/1.5 var(--mono); letter-spacing: 0;
+  text-transform: uppercase; color: var(--bright);
+}
+h3, h4, .prose h3, .prose h4 {
+  margin: 2rem 0 0.5rem; font: 700 1rem/1.5 var(--mono); letter-spacing: 0; color: var(--bright);
+}
+strong, .prose strong { color: var(--bright); font-weight: 600; }
+a strong { color: inherit; }
+
+/* Shared post template */
+main { max-width: 1480px; padding: 3.5rem 1.5rem 6rem; justify-content: center; }
+.post-meta { margin-bottom: 0.75rem; font: 400 0.87rem/1.5 var(--mono); letter-spacing: 0; text-transform: lowercase; color: var(--muted); }
+.post-subtitle { margin: 0 0 1.5rem; max-width: var(--measure); font-size: 1rem; line-height: 1.7; }
+.author-meta, .author-list, .affiliation-row { font-size: 0.93rem; }
+.header-rule, .prose hr, hr { border: 0; border-top: 1px solid var(--line); }
+
+.prose { padding-left: var(--indent); }
+.prose > h2, .prose > figure, .prose > .figure-stack, .prose > .figure-pair,
+.prose > .results-grid, .prose > .sim-mat-row { margin-left: calc(-1 * var(--indent)); }
+.prose > p, .prose > ul, .prose > ol { max-width: var(--measure); }
+.prose p { font-family: var(--mono); }
+
+.prose figure img, figure img, .sim-mat-cell img { border: 0; border-radius: 0; }
+figcaption, .prose figcaption { font: 0.87rem/1.6 var(--mono); text-align: left; color: var(--muted); }
+/* Plain charts only: flips white to near-black and keeps hues roughly in place. */
+img.t-dark, .prose figure img.t-dark { background: none; filter: invert(0.94) hue-rotate(180deg); }
+
+code, .prose code { padding: 0.1em 0.35em; border-radius: 0; background: var(--soft); color: var(--bright); font: 0.95em var(--mono); }
+p code, li code, td code, aside code { overflow-wrap: anywhere; }
+.prose pre, .prose pre:has(code[class*="language-"]) {
+  border: 1px solid var(--line); border-radius: 0; background: var(--soft); color: var(--fg);
+  font: 0.87rem/1.65 var(--mono);
+}
+.prose pre code, .prose pre code.hljs { padding: 0; background: none; color: inherit; font-size: inherit; }
+
+.callout, .callout.tldr, .aside-right, .aside-left, .aside-right.callout-aside,
+.aside-questions, .prose blockquote {
+  padding: 0 0 0 2ch; border: 0; border-left: 2px solid var(--line); border-radius: 0;
+  background: none; color: var(--fg); font-family: var(--mono); font-size: 0.93rem; text-align: left;
+}
+.callout.tldr { border-left-color: var(--link); }
+.callout strong, .callout.tldr strong, .aside-right.callout-aside strong, .aside-questions h4 { color: var(--bright); letter-spacing: 0; }
+.aside-right, .aside-left, .aside-questions { margin: 1.5rem 0; color: var(--muted); }
+.prose blockquote { font-style: normal; color: var(--muted); }
+
+.stat-grid { gap: 1px; }
+.stat-card, .result-card { border: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+.stat-card strong, .result-card .metric { color: var(--bright); font-family: var(--mono); }
+.stat-card__label, .metric-label { letter-spacing: 0; text-transform: none; color: var(--muted); }
+.action-links a { border: 0; border-radius: 0; padding: 0; background: none; }
+
+table, .prose table, .metric-table { font: 0.87rem/1.5 var(--mono); }
+.prose th, .metric-table thead th { background: none; color: var(--muted); border-color: var(--line); font-weight: 600; }
+.prose td, .metric-table tbody tr:last-child td { border-color: var(--line); }
+.references { border-color: var(--line); }
+footer { font: 0.87rem/1.6 var(--mono); color: var(--muted); border-color: var(--line); }
+
+.side-by-side > * { min-width: 0; }
+.side-by-side .label.sft { color: #e58a5e; }
+
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+@media (max-width: 600px) {
+  :root, html[data-theme="dark"] { --indent: 0ch; }
+  html, body { font-size: 14px; }
+  .t-top { padding: 1.25rem 1rem 0; }
+  main { padding: 2.5rem 1rem 4rem; }
+  table { display: block; overflow-x: auto; }
+  .side-by-side { grid-template-columns: minmax(0, 1fr); }
+}
